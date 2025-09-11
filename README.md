@@ -45,15 +45,15 @@ Built with a Node.js frontend and MongoDB backend, the blog offers a responsive,
 
 2. Install dependencies:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 3. Set up MongoDB and configure your connection string in the project.
 
 4. Start the server:
 
-```bash
-npm start
-```
+   ```bash
+   npm start
+   ```
 
 5. Open your browser and navigate to http://localhost:4000
