@@ -1,0 +1,270 @@
+[{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a1"
+  },
+  "name": "The Shawshank Redemption",
+  "description": "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.\nDirector: Frank Darabont\nWriters: Stephen King (short story), Frank Darabont (screenplay)\nRuntime: 2h 22min\nSource: https://www.imdb.com/title/tt0111161/",
+  "email": "hello@email.com",
+  "cast": [
+    "Tim Robbins",
+    "Morgan Freeman",
+    "Bob Gunton",
+    "William Sadler"
+  ],
+  "category": "Drama",
+  "image": "shawshank-redemption.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a7"
+  },
+  "name": "The Dark Knight",
+  "description": "When the menace known as the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham.\nDirector: Christopher Nolan\nWriters: Jonathan Nolan, Christopher Nolan\nRuntime: 2h 32min\nSource: https://www.imdb.com/title/tt0468569/",
+  "email": "hello@email.com",
+  "cast": [
+    "Christian Bale",
+    "Heath Ledger",
+    "Aaron Eckhart",
+    "Michael Caine"
+  ],
+  "category": "Action",
+  "image": "dark-knight.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a8"
+  },
+  "name": "Inception",
+  "description": "A thief who steals corporate secrets through the use of dream-sharing technology is given the task of planting an idea into the mind of a CEO.\nDirector: Christopher Nolan\nWriter: Christopher Nolan\nRuntime: 2h 28min\nSource: https://www.imdb.com/title/tt1375666/",
+  "email": "hello@email.com",
+  "cast": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon-Levitt",
+    "Ellen Page",
+    "Tom Hardy"
+  ],
+  "category": "Sci-Fi",
+  "image": "inception.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18aa"
+  },
+  "name": "The Matrix",
+  "description": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.\nDirectors: Lana Wachowski, Lilly Wachowski\nWriters: Lana Wachowski, Lilly Wachowski\nRuntime: 2h 16min\nSource: https://www.imdb.com/title/tt0133093/",
+  "email": "hello@email.com",
+  "cast": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss",
+    "Hugo Weaving"
+  ],
+  "category": "Sci-Fi",
+  "image": "matrix.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc189e"
+  },
+  "name": "Forrest Gump",
+  "description": "The presidencies of Kennedy and Johnson, the Vietnam War, and other events unfold through the perspective of an Alabama man with an IQ of 75.\nDirector: Robert Zemeckis\nWriter: Winston Groom (novel), Eric Roth (screenplay)\nRuntime: 2h 22min\nSource: https://www.imdb.com/title/tt0109830/",
+  "email": "hello@email.com",
+  "cast": [
+    "Tom Hanks",
+    "Robin Wright",
+    "Gary Sinise",
+    "Sally Field"
+  ],
+  "category": "Drama",
+  "image": "forrest-gump.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a0"
+  },
+  "name": "The Godfather",
+  "description": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.\nDirector: Francis Ford Coppola\nWriters: Mario Puzo (novel), Francis Ford Coppola (screenplay)\nRuntime: 2h 55min\nSource: https://www.imdb.com/title/tt0068646/",
+  "email": "hello@email.com",
+  "cast": [
+    "Marlon Brando",
+    "Al Pacino",
+    "James Caan",
+    "Diane Keaton"
+  ],
+  "category": "Crime",
+  "image": "godfather.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a4"
+  },
+  "name": "Pulp Fiction",
+  "description": "The lives of two mob hitmen, a boxer, a gangster's wife, and a pair of diner bandits intertwine in four tales of violence and redemption.\nDirector: Quentin Tarantino\nWriters: Quentin Tarantino, Roger Avary\nRuntime: 2h 34min\nSource: https://www.imdb.com/title/tt0110912/",
+  "email": "hello@email.com",
+  "cast": [
+    "John Travolta",
+    "Samuel L. Jackson",
+    "Uma Thurman",
+    "Bruce Willis"
+  ],
+  "category": "Crime",
+  "image": "pulp-fiction.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a9"
+  },
+  "name": "Fight Club",
+  "description": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into something much more.\nDirector: David Fincher\nWriter: Chuck Palahniuk (novel), Jim Uhls (screenplay)\nRuntime: 2h 19min\nSource: https://www.imdb.com/title/tt0137523/",
+  "email": "hello@email.com",
+  "cast": [
+    "Brad Pitt",
+    "Edward Norton",
+    "Helena Bonham Carter",
+    "Meat Loaf"
+  ],
+  "category": "Drama",
+  "image": "fight-club.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18ab"
+  },
+  "name": "The Empire Strikes Back",
+  "description": "After the Rebels are overpowered by the Empire, Luke Skywalker begins Jedi training with Yoda, while his friends are pursued by Darth Vader.\nDirector: Irvin Kershner\nWriters: Leigh Brackett, Lawrence Kasdan\nRuntime: 2h 4min\nSource: https://www.imdb.com/title/tt0080684/",
+  "email": "hello@email.com",
+  "cast": [
+    "Mark Hamill",
+    "Harrison Ford",
+    "Carrie Fisher",
+    "Billy Dee Williams"
+  ],
+  "category": "Sci-Fi",
+  "image": "empire-strikes-back.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18ad"
+  },
+  "name": "Good Will Hunting",
+  "description": "Will Hunting, a janitor at MIT, has a gift for mathematics, but needs help from a psychologist to find direction in his life.\nDirector: Gus Van Sant\nWriters: Matt Damon, Ben Affleck\nRuntime: 2h 6min\nSource: https://www.imdb.com/title/tt0119217/",
+  "email": "hello@email.com",
+  "cast": [
+    "Matt Damon",
+    "Robin Williams",
+    "Ben Affleck",
+    "Minnie Driver"
+  ],
+  "category": "Drama",
+  "image": "good-will-hunting.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc189f"
+  },
+  "name": "The Silence of the Lambs",
+  "description": "A young FBI cadet must receive the help of an incarcerated and manipulative cannibal killer to catch another serial killer.\nDirector: Jonathan Demme\nWriter: Thomas Harris (novel), Ted Tally (screenplay)\nRuntime: 1h 58min\nSource: https://www.imdb.com/title/tt0102926/",
+  "email": "hello@email.com",
+  "cast": [
+    "Jodie Foster",
+    "Anthony Hopkins",
+    "Scott Glenn",
+    "Ted Levine"
+  ],
+  "category": "Thriller",
+  "image": "silence-of-the-lambs.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a5"
+  },
+  "name": "Jurassic Park",
+  "description": "A pragmatic paleontologist touring an almost complete theme park is tasked with protecting a couple of kids after a power failure causes the park's cloned dinosaurs to run loose.\nDirector: Steven Spielberg\nWriters: Michael Crichton (novel), David Koepp (screenplay)\nRuntime: 2h 7min\nSource: https://www.imdb.com/title/tt0107290/",
+  "email": "hello@email.com",
+  "cast": [
+    "Sam Neill",
+    "Laura Dern",
+    "Jeff Goldblum",
+    "Richard Attenborough"
+  ],
+  "category": "Sci-Fi",
+  "image": "jurassic-park.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a2"
+  },
+  "name": "Titanic",
+  "description": "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.\nDirector: James Cameron\nWriter: James Cameron\nRuntime: 3h 14min\nSource: https://www.imdb.com/title/tt0120338/",
+  "email": "hello@email.com",
+  "cast": [
+    "Leonardo DiCaprio",
+    "Kate Winslet",
+    "Billy Zane",
+    "Kathy Bates"
+  ],
+  "category": "Romance",
+  "image": "titanic.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a3"
+  },
+  "name": "The Lion King",
+  "description": "Lion prince Simba and his father are targeted by his bitter uncle, who wants to ascend the throne himself.\nDirectors: Roger Allers, Rob Minkoff\nWriters: Irene Mecchi, Jonathan Roberts\nRuntime: 1h 28min\nSource: https://www.imdb.com/title/tt0110357/",
+  "email": "hello@email.com",
+  "cast": [
+    "Matthew Broderick",
+    "Jeremy Irons",
+    "James Earl Jones",
+    "Moira Kelly"
+  ],
+  "category": "Animation",
+  "image": "lion-king.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18a6"
+  },
+  "name": "Back to the Future",
+  "description": "Marty McFly, a 17-year-old high school student, is accidentally sent thirty years into the past in a time-traveling DeLorean invented by his friend, Dr. Emmett Brown.\nDirector: Robert Zemeckis\nWriters: Robert Zemeckis, Bob Gale\nRuntime: 1h 56min\nSource: https://www.imdb.com/title/tt0088763/",
+  "email": "hello@email.com",
+  "cast": [
+    "Michael J. Fox",
+    "Christopher Lloyd",
+    "Lea Thompson",
+    "Crispin Glover"
+  ],
+  "category": "Sci-Fi",
+  "image": "back-to-the-future.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd8d3c59f69c8ebcc18ac"
+  },
+  "name": "The Avengers",
+  "description": "Earth's mightiest heroes must come together and learn to fight as a team to stop Loki and his alien army from enslaving humanity.\nDirector: Joss Whedon\nWriter: Joss Whedon\nRuntime: 2h 23min\nSource: https://www.imdb.com/title/tt0848228/",
+  "email": "hello@email.com",
+  "cast": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson",
+    "Chris Hemsworth"
+  ],
+  "category": "Action",
+  "image": "avengers.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614df88c3a1dc54758844690"
+  },
+  "name": "New Sci-Fi Adventure",
+  "description": "A futuristic tale of exploration and survival in outer space.\nDirector: Unknown\nWriter: Unknown\nRuntime: 2h 10min",
+  "email": "hello@email.com",
+  "cast": [
+    "Unknown Actor"
+  ],
+  "category": "Sci-Fi",
+  "image": "new-sci-fi-adventure.jpg",
+  "__v": 0
+}]

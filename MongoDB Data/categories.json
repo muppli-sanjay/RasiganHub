@@ -1,0 +1,43 @@
+[{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514d"
+  },
+  "name": "Drama",
+  "image": "drama-movies.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514e"
+  },
+  "name": "Action",
+  "image": "action-movies.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514c"
+  },
+  "name": "Sci-Fi",
+  "image": "scifi-movies.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514f"
+  },
+  "name": "Comedy",
+  "image": "comedy-movies.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd75a9693912a00f05150"
+  },
+  "name": "Thriller",
+  "image": "thriller-movies.jpg",
+  "__v": 0
+},{
+  "_id": {
+    "$oid": "614dd75a9693912a00f05151"
+  },
+  "name": "Romance",
+  "image": "romance-movies.jpg",
+  "__v": 0
+}]

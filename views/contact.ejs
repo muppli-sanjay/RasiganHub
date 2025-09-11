@@ -1,0 +1,51 @@
+<div class="px-4 py-5 my-5 text-center" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+    <h1 class="display-4 fw-bold" style="color: #2c3e50; font-family: 'Rubik', sans-serif;">Contact Us</h1>
+    <div class="col-lg-8 mx-auto">
+      <p class="lead mb-4" style="color: #34495e; font-size: 1.2rem;">
+        Get in touch with the Movie Blog team! Whether you have questions, feedback, or just want to chat about movies, we’re here for you.
+      </p>
+    </div>
+  </div>
+  
+  <div class="container">
+    <h2 class="text-center mb-5" style="color: #2980b9; font-family: 'Rubik', sans-serif; font-weight: 500; border-bottom: 2px solid #3498db; display: inline-block; padding-bottom: 5px;">Our Contact Details</h2>
+    <div class="row justify-content-center">
+      <% if(contactDetails && contactDetails.length > 0) { %>
+        <% contactDetails.forEach(function(contact, index) { %>
+          <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow" style="border: none; transition: transform 0.2s;">
+              <div class="card-body text-center">
+                <h3 class="card-title" style="color: #e74c3c; font-size: 1.5rem; font-weight: 500;"><%= contact.name %></h3>
+                <ul class="list-group list-group-flush" style="color: #555;">
+                  <li class="list-group-item" style="background: none; border: none; padding: 0.5rem 0;">
+                    <i class="bi bi-instagram" style="color: #e4405f; margin-right: 10px;"></i>
+                    <a href="<%= contact.instagram %>" target="_blank" style="color: #7f8c8d; text-decoration: none;">Instagram</a>
+                  </li>
+                  <li class="list-group-item" style="background: none; border: none; padding: 0.5rem 0;">
+                    <i class="bi bi-envelope-fill" style="color: #3498db; margin-right: 10px;"></i>
+                    <a href="mailto:<%= contact.email %>" style="color: #7f8c8d; text-decoration: none;"><%= contact.email %></a>
+                  </li>
+                  <li class="list-group-item" style="background: none; border: none; padding: 0.5rem 0;">
+                    <i class="bi bi-linkedin" style="color: #0077b5; margin-right: 10px;"></i>
+                    <a href="<%= contact.linkedin %>" target="_blank" style="color: #7f8c8d; text-decoration: none;">LinkedIn</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p class="text-center" style="color: #e74c3c;">No contact information available.</p>
+      <% } %>
+    </div>
+  </div>
+  
+  <style>
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    a:hover {
+      color: #2980b9 !important;
+      text-decoration: underline !important;
+    }
+  </style>

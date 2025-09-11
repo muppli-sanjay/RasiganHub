@@ -1,0 +1,129 @@
+<div class="row flex-lg-row-reverse align-items-center g-5 py-4 mb-4">
+  <div class="col-12 col-lg-6">
+    <img src="/img/Theatre.jpg" width="607" height="510" class="d-block mx-lg-auto img-fluid" loading="lazy" alt="Movies With Node.js">
+  </div>
+  <div class="col-12 col-lg-6">
+    <h1 class="display-5 fw-bold mb-3">A diverse range of cinematic masterpieces.</h1>
+    <p class="lead">
+      Explore our diverse collection of movie reviews, featuring everything from action-packed blockbusters and thrilling sci-fi adventures to heartwarming dramas, laugh-out-loud comedies, and timeless classics.
+    </p>
+    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+      <a href="/explore-latest" class="btn btn-primary btn-dark btn-lg px-4 me-md-2">Explore Latest</a>
+      <a href="/explore-random" class="btn btn-outline-secondary btn-lg px-4 me-md-2">Show Random</a>
+    </div>
+  </div>
+</div>
+
+<div class="row row-cols-2 row-cols-lg-6 g-2 g-lg-3 py-4">
+  <% if(categories != '') { %>
+    <% categories.forEach(function(category, index) { %>
+      <a href="/categories/<%- category.name %>" class="col text-center category__link">
+        <div class="category__img shadow">
+          <img src="/img/<%- category.image %>" alt="<%- category.name %>" loading="lazy">
+        </div>
+        <div class="pt-1"><%- category.name %></div>
+      </a>
+    <% }) %>
+  <% } %>
+  <a href="/categories" class="col text-center category__link">
+    <div class="category__img shadow">
+      <img src="/img/see_more.png" alt="View All Categories" loading="lazy">
+    </div>
+    <div class="pt-1">View All</div>
+  </a>
+</div>
+
+<section class="pb-4 pt-4">
+  <div class="d-flex mb-2 align-items-center">
+    <h2>Latest Movies</h2>
+    <a href="/explore-latest" class="ms-auto">View More</a>
+  </div>
+  <div class="row row-cols-2 row-cols-lg-5 g-2 g-lg-3">
+    <% if(movies != '' && movies.latest) { %>
+      <% movies.latest.forEach(function(movie, index){ %>
+      <a href="/movie/<%= movie._id %>" class="col text-center category__link">
+        <div class="category__img category__img--large shadow">
+          <img src="/uploads/<%= movie.image %>" alt="<%= movie.name %>" loading="lazy">
+        </div>
+        <div class="pt-1"><%= movie.name %> (Views: <%= movie.hitCount || 0 %>)</div>
+      </a>
+      <% }) %>
+    <% } else { %>
+      <p>No movies found.</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="pb-4 pt-4">
+  <div class="d-flex mb-2 align-items-center">
+    <h2>Action Movies</h2>
+    <a href="/categories/Action" class="ms-auto">View More</a>
+  </div>
+  <div class="row row-cols-2 row-cols-lg-5 g-2 g-lg-3">
+    <% if (movies.action && movies.action.length > 0) { %>
+      <% movies.action.forEach(function(movie) { %>
+      <a href="/movie/<%= movie._id %>" class="col text-center category__link">
+        <div class="category__img category__img--large shadow">
+          <img src="/uploads/<%= movie.image %>" alt="<%= movie.name %>" loading="lazy">
+        </div>
+        <div class="pt-1"><%= movie.name %> (Views: <%= movie.hitCount || 0 %>)</div>
+      </a>
+      <% }) %>
+    <% } else { %>
+      <p>No movies found.</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="pb-4 pt-4">
+  <div class="d-flex mb-2 align-items-center">
+    <h2>Drama Movies</h2>
+    <a href="/categories/Drama" class="ms-auto">View More</a>
+  </div>
+  <div class="row row-cols-2 row-cols-lg-5 g-2 g-lg-3">
+    <% if (movies.drama && movies.drama.length > 0) { %>
+      <% movies.drama.forEach(function(movie) { %>
+      <a href="/movie/<%= movie._id %>" class="col text-center category__link">
+        <div class="category__img category__img--large shadow">
+          <img src="/uploads/<%= movie.image %>" alt="<%= movie.name %>" loading="lazy">
+        </div>
+        <div class="pt-1"><%= movie.name %> (Views: <%= movie.hitCount || 0 %>)</div>
+      </a>
+      <% }) %>
+    <% } else { %>
+      <p>No movies found.</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="pb-4 pt-4">
+  <div class="d-flex mb-2 align-items-center">
+    <h2>Comedy Movies</h2>
+    <a href="/categories/Comedy" class="ms-auto">View More</a>
+  </div>
+  <div class="row row-cols-2 row-cols-lg-5 g-2 g-lg-3">
+    <% if (movies.comedy && movies.comedy.length > 0) { %>
+      <% movies.comedy.forEach(function(movie) { %>
+      <a href="/movie/<%= movie._id %>" class="col text-center category__link">
+        <div class="category__img category__img--large shadow">
+          <img src="/uploads/<%= movie.image %>" alt="<%= movie.name %>" loading="lazy">
+        </div>
+        <div class="pt-1"><%= movie.name %> (Views: <%= movie.hitCount || 0 %>)</div>
+      </a>
+      <% }) %>
+    <% } else { %>
+      <p>No movies found.</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="px-4 py-5 my-5 text-center">
+  <img src="/img/romance-movies.jpeg" class="d-block mx-auto mb-4 img-fluid" alt="Submit your movie review for FREE today" width="666" height="308" loading="lazy">
+  <h1 class="display-5 fw-bold">Share your movie review at no cost today!</h1>
+  <div class="col-lg-6 mx-auto">
+    <p class="lead mb-4">Present your movie review to a wide audience for free!</p>
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+      <a href="/submit-movie" class="btn btn-primary btn-dark btn-lg">Submit Movie</a>
+    </div>
+  </div>
+</section>

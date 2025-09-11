@@ -1,0 +1,62 @@
+<div class="px-4 py-5 my-5 text-center" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+  <h1 class="display-4 fw-bold" style="color: #2c3e50; font-family: 'Rubik', sans-serif;">About Movie Blog</h1>
+  <div class="col-lg-8 mx-auto">
+    <p class="lead mb-4" style="color: #34495e; font-size: 1.2rem;">
+      <%= blogInfo.description %>
+    </p>
+    <p class="mb-4" style="color: #7f8c8d; font-style: italic;">
+      <%= blogInfo.purpose %>
+    </p>
+  </div>
+</div>
+
+<div class="container">
+  <h2 class="text-center mb-5" style="color: #2980b9; font-family: 'Rubik', sans-serif; font-weight: 500; border-bottom: 2px solid #3498db; display: inline-block; padding-bottom: 5px;">Meet the Authors</h2>
+  <div class="row justify-content-center">
+    <% if(authors && authors.length > 0) { %>
+      <% authors.forEach(function(author, index) { %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow" style="border: none; transition: transform 0.2s;">
+            <div class="card-body text-center">
+              <h3 class="card-title" style="color: #e74c3c; font-size: 1.5rem; font-weight: 500;"><%= author.name %></h3>
+              <p class="card-text" style="color: #555; font-size: 1rem;"><%= author.bio %></p>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p class="text-center" style="color: #e74c3c;">No author information available.</p>
+    <% } %>
+  </div>
+
+  <h2 class="text-center mt-5 mb-4" style="color: #2980b9; font-family: 'Rubik', sans-serif; font-weight: 500; border-bottom: 2px solid #3498db; display: inline-block; padding-bottom: 5px;">About This Project</h2>
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <p class="mb-4" style="color: #34495e; font-size: 1.1rem;"><%= projectInfo.description %></p>
+      
+      <h4 style="color: #16a085; font-weight: 500; margin-bottom: 1rem;">Tech Stack</h4>
+      <ul class="list-group list-group-flush mb-4" style="color: #555;">
+        <% projectInfo.techStack.split(', ').forEach(function(item) { %>
+          <li class="list-group-item" style="background: none; border: none; padding: 0.5rem 0; color: #7f8c8d;">
+            <i class="bi bi-check-circle-fill" style="color: #27ae60; margin-right: 10px;"></i><%= item %>
+          </li>
+        <% }) %>
+      </ul>
+
+      <h4 style="color: #16a085; font-weight: 500; margin-bottom: 1rem;">Features</h4>
+      <ul class="list-group list-group-flush" style="color: #555;">
+        <% projectInfo.features.split(', ').forEach(function(item) { %>
+          <li class="list-group-item" style="background: none; border: none; padding: 0.5rem 0; color: #7f8c8d;">
+            <i class="bi bi-star-fill" style="color: #f1c40f; margin-right: 10px;"></i><%= item %>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card:hover {
+    transform: translateY(-5px);
+  }
+</style>
