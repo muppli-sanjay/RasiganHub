@@ -48,12 +48,12 @@ Built with a Node.js frontend and MongoDB backend, the blog offers a responsive,
 ```bash
 npm install
 ```
-3.Set up MongoDB and configure your connection string in the project.
+3. Set up MongoDB and configure your connection string in the project.
 
-4.Start the server:
+4. Start the server:
 
 ```bash
 npm start
 ```
 
-5.Open your browser and navigate to http://localhost:4000
+5. Open your browser and navigate to http://localhost:4000
