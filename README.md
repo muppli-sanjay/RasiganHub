@@ -157,6 +157,29 @@ npm run dev        # restarts automatically when you edit a file
 
 Open http://localhost:5000 and start exploring.
 
+### Environment variables
+
+Copy `.env.example` to `.env` (on Windows: `copy .env.example .env`). Every variable is optional for local development.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `MONGO_URI` | MongoDB connection string | `mongodb://localhost:27017/movieBlog` |
+| `SESSION_SECRET` | secret used to sign session cookies | a built-in value (change it in production) |
+| `PORT` | port to listen on (hosts such as Render set it for you) | `5000` |
+| `B2_KEY_ID`, `B2_APPLICATION_KEY`, `B2_BUCKET`, `B2_ENDPOINT` | Backblaze B2 storage for posters. Leave blank to store posters in `public/uploads` | blank |
+
+## Deployment
+
+RasiganHub is a single Express app that renders its pages on the server, so the whole thing runs as one web service. The database and the poster files live in separate services.
+
+| Part | Service |
+| --- | --- |
+| App (server and pages) | [Render](https://render.com) web service |
+| Database | [MongoDB Atlas](https://www.mongodb.com/atlas) free cluster |
+| Poster images | [Backblaze B2](https://www.backblaze.com/cloud-storage) private bucket |
+
+> Render's free tier sleeps after a period of inactivity, so the first request afterwards can take **30-50 seconds**.
+
 ## Routes
 
 | Method | Path | Purpose |
