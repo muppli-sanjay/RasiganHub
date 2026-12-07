@@ -1,0 +1,51 @@
+<div class="about">
+  <section class="about-hero">
+    <img src="/img/rasiganhub-logo.png" alt="<%= appInfo.name %> logo" class="about-logo" width="420" height="139">
+    <h1>About <%= appInfo.name %></h1>
+    <p class="about-lead"><%= appInfo.description %></p>
+    <p class="about-purpose"><%= appInfo.purpose %></p>
+  </section>
+
+  <section>
+    <h2 class="about-heading">What the name means</h2>
+    <div class="about-grid">
+      <% nameMeaning.forEach(function(n) { %>
+        <div class="about-card">
+          <h3 class="about-accent"><%= n.part %></h3>
+          <p><%= n.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="about-heading">Who built it</h2>
+    <div class="about-grid">
+      <% if (authors && authors.length > 0) { %>
+        <% authors.forEach(function(author) { %>
+          <div class="about-card">
+            <h3><%= author.name %></h3>
+            <span class="about-role"><%= author.role %></span>
+            <p><%= author.bio %></p>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p>No author information available.</p>
+      <% } %>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="about-heading">What it is built with</h2>
+    <ul class="about-list check">
+      <% techStack.forEach(function(t) { %><li><%= t %></li><% }) %>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="about-heading">Features</h2>
+    <ul class="about-list star">
+      <% features.forEach(function(f) { %><li><%= f %></li><% }) %>
+    </ul>
+  </section>
+</div>

@@ -1,0 +1,47 @@
+<div class="about">
+  <section class="about-hero">
+    <h1>Contact Us</h1>
+    <p class="about-lead">
+      Get in touch with the RasiganHub team! Whether you have questions, feedback, or just want to chat about movies, we are here for you.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="about-heading">Our contact details</h2>
+    <div class="about-grid">
+      <% if (contacts && contacts.length > 0) { %>
+        <% contacts.forEach(function(c) { %>
+          <div class="about-card">
+            <h3><%= c.name %></h3>
+            <% if (c.github || c.email || c.linkedin) { %>
+              <ul class="about-links">
+                <% if (c.github) { %>
+                  <li>
+                    <span><i class="bi bi-github"></i> GitHub</span>
+                    <a href="<%= c.github %>" target="_blank" rel="noopener noreferrer">Open profile</a>
+                  </li>
+                <% } %>
+                <% if (c.email) { %>
+                  <li>
+                    <span><i class="bi bi-envelope-fill"></i> Email</span>
+                    <a href="mailto:<%= c.email %>"><%= c.email %></a>
+                  </li>
+                <% } %>
+                <% if (c.linkedin) { %>
+                  <li>
+                    <span><i class="bi bi-linkedin"></i> LinkedIn</span>
+                    <a href="<%= c.linkedin %>" target="_blank" rel="noopener noreferrer">Open profile</a>
+                  </li>
+                <% } %>
+              </ul>
+            <% } else { %>
+              <p>Contact details coming soon.</p>
+            <% } %>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p>No contact information available.</p>
+      <% } %>
+    </div>
+  </section>
+</div>

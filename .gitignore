@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keeps your MongoDB URI and secrets safe)
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build & cache
+dist/
+.npm
+.eslintcache
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

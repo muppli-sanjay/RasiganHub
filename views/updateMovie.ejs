@@ -1,0 +1,31 @@
+<div class="container mt-5">
+  <h1 class="mb-4">Update Movie: <%- movie.name %></h1>
+  <form id="updateMovieForm" action="/movies/update/<%- movie._id %>?_method=PUT" method="POST">
+    <div class="mb-3">
+      <label for="name" class="form-label">Movie Name</label>
+      <input type="text" class="form-control" id="name" name="name" value="<%- movie.name %>" required aria-label="Movie Name">
+    </div>
+    <div class="mb-3">
+      <label for="category" class="form-label">Category</label>
+      <input type="text" class="form-control" id="category" name="category" value="<%- movie.category %>" required aria-label="Movie Category">
+    </div>
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="4" required aria-label="Movie Description"><%- movie.description %></textarea>
+    </div>
+    <div class="mb-3 castList">
+      <label class="form-label">Cast</label>
+      <% movie.cast.forEach(function(actor) { %>
+        <div class="castDiv">
+          <input type="text" class="form-control mb-2" name="cast" value="<%= actor %>" required aria-label="Cast Member">
+        </div>
+      <% }); %>
+    </div>
+    <button type="button" id="addCastBtn" class="btn btn-secondary mb-3">Add Cast Member</button>
+    <button type="submit" class="btn btn-primary">Update Movie</button>
+  </form>
+  <form id="deleteMovieForm" action="/movies/delete/<%- movie._id %>?_method=DELETE" method="POST" class="mt-3">
+    <button type="submit" class="btn btn-danger">Delete Movie</button>
+  </form>
+  <div id="feedback" class="mt-3"></div>
+</div>

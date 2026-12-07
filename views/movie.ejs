@@ -1,0 +1,50 @@
+<% if(movie != null) { %> 
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><%- movie.name %></li>
+    </ol>
+  </nav>
+
+  <% if(infoSubmitObj && infoSubmitObj.length > 0) { %>
+    <div class="alert alert-success" role="alert">
+      <%= infoSubmitObj %>
+    </div>
+  <% } %>
+
+  <div class="row">
+    <div class="col-12 col-md-4">
+      <img src="<%= posterSrc(movie.image) %>" class="img-fluid sticky-top" style="top: 20px;" alt="<%- movie.name %>" loading="lazy">
+    </div>
+    <div class="col-12 col-md-8">
+      <div class="row">
+        <div class="col-12"><h1><%- movie.name %></h1></div>
+        <div class="col-12 mb-4"><i class="bi bi-tag"></i> <%- movie.category %></div>
+        <div class="col-12 mb-4">
+          <i class="bi bi-eye"></i> <%= movie.hitCount || 0 %> Views
+        </div>
+        <div class="col-12" style="white-space: pre-line;">
+          <h4>Movie Details</h4>
+          <%- movie.description %>
+        </div>
+      </div>
+      <div class="row pt-4">
+        <div class="col-12">
+          <h4>Cast</h4>
+          <ul class="list-group list-group-flush">
+            <% movie.cast.forEach(function(actor, index){ %>
+              <li class="list-group-item"><%= actor %></li>
+            <% }) %>
+          </ul> 
+        </div>
+      </div>
+      <div class="row pt-4">
+        <div class="col-12">
+          <a href="/movies/update/<%- movie._id %>" class="btn btn-primary">Update Movie</a>
+        </div>
+      </div>
+    </div>
+  </div>
+<% } else { %>
+  <p>No movie found.</p>
+<% } %>
