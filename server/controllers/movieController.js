@@ -3,21 +3,26 @@ const Category = require('../models/Category');
 const fileSizeFormatter = require('../utils/fileSizeFormatter');
 const { saveUpload, removeUpload, signedUrlForKey } = require('../utils/storage');
 
+const getOrderedCategories = async (order) =>
+  (await Category.find({ name: { $in: order } })).sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+
 exports.homepage = async (req, res) => {
   try {
-    const limitNumber = 5;
-    const categories = await Category.find({}).limit(limitNumber);
-    const latest = await Movie.find({}).sort({ _id: -1 }).limit(limitNumber);
-    const action = await Movie.find({ category: 'Action' }).limit(limitNumber);
-    const drama = await Movie.find({ category: 'Drama' }).limit(limitNumber);
-    const comedy = await Movie.find({ category: 'Comedy' }).limit(limitNumber);
+    const limit = 5;
+    const homeGenreOrder = ['Action', 'Comedy', 'Drama', 'Romance', 'Sci-Fi', 'Thriller'];
 
-    const movies = { latest, action, drama, comedy };
+    const [categories, latest, action, drama, comedy] = await Promise.all([
+      getOrderedCategories(homeGenreOrder),
+      Movie.find({}).sort({ _id: -1 }).limit(limit),
+      Movie.find({ category: 'Action' }).limit(limit),
+      Movie.find({ category: 'Drama' }).limit(limit),
+      Movie.find({ category: 'Comedy' }).limit(limit)
+    ]);
 
-    res.render('index', { title: 'RasiganHub - Home', categories, movies });
+    res.render('index', { title: 'RasiganHub - Home', categories, movies: { latest, action, drama, comedy } });
   } catch (error) {
-    console.error("Error fetching homepage data:", error);
-    res.status(500).send({ message: error.message || "Error Occurred" });
+    console.error('Error fetching homepage data:', error);
+    res.status(500).send({ message: error.message || 'Error Occurred' });
   }
 };
 
@@ -112,12 +117,13 @@ exports.exploreRandom = async (req, res) => {
 
 exports.exploreCategories = async (req, res) => {
   try {
-    const limitNumber = 20;
-    const categories = await Category.find({}).limit(limitNumber);
+    const genreOrder = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Fantasy', 'Historical', 'Horror', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'Western'];
+    const categories = await getOrderedCategories(genreOrder);
+
     res.render('categories', { title: 'RasiganHub - Categories', categories });
   } catch (error) {
-    console.error("Error fetching categories:", error);
-    res.status(500).send({ message: error.message || "Error Occurred" });
+    console.error('Error fetching categories:', error);
+    res.status(500).send({ message: error.message || 'Error Occurred' });
   }
 };
 
@@ -211,8 +217,7 @@ exports.about = (req, res) => {
 
   const authors = [
     { name: "Mupplisanjay", role: "Movie enthusiast", bio: "A passionate movie enthusiast with a knack for uncovering hidden cinematic gems." },
-    { name: "Santhosh", role: "Action and sci-fi reviewer", bio: "A film buff who loves dissecting action-packed blockbusters and sci-fi epics." },
-    { name: "Nithish", role: "Drama and comedy reviewer", bio: "A drama and comedy lover, always ready to share heartfelt reviews and witty insights." }
+    { name: "Santhosh", role: "Action and sci-fi reviewer", bio: "A film buff who loves dissecting action-packed blockbusters and sci-fi epics." }
   ];
 
   const techStack = [
@@ -253,7 +258,6 @@ exports.contact = (req, res) => {
       email: 'mupplisanjay03@gmail.com',
       linkedin: 'https://www.linkedin.com/in/mupplisanjay-p03'
     },
-    { name: 'Nithish M', github: 'https://github.com/NithishXplorer', email: 'nithishm47@gmail.com', linkedin: 'https://www.linkedin.com/in/nithish-m-922399262/' },
     { name: 'Santhosh G', github: 'https://github.com/Santhosh-Gopinath', email: 'santhoshgopinath10@gmail.com', linkedin: 'https://www.linkedin.com/in/santhosh-gopinath-14817335b/' },
   ];
   res.render('contact', { title: 'RasiganHub - Contact', contacts });

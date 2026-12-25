@@ -26,6 +26,14 @@ const app = express();
 const port = process.env.PORT || 5000; // hosts like Render provide PORT
 const secret = process.env.SESSION_SECRET || 'MovieBlogSecretSession';
 
+// Health check for the loading page (kept above the session middleware)
+app.get('/health', (req, res) => {
+  res.set('Access-Control-Allow-Origin', '*'); // lets the static site read the reply
+  res.set('Cache-Control', 'no-store');
+  const ok = mongoose.connection.readyState === 1; // 1 = database connected
+  res.status(ok ? 200 : 503).json({ ok });
+});
+
 // Middleware setup
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json()); // Added to support JSON requests (e.g., PUT from script.js)

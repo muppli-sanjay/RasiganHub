@@ -129,8 +129,8 @@ Movie-Blog/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/muppli-sanjay/Movie-Blog.git
-cd Movie-Blog
+git clone https://github.com/muppli-sanjay/RasiganHub.git
+cd RasiganHub
 ```
 
 **2. Install dependencies**

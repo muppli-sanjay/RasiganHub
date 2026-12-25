@@ -6,6 +6,12 @@ node_modules/
 .env.local
 .env.*.local
 
+# MongoDB exported data
+MongoDB Data/
+
+# Uploaded movie posters
+public/uploads/
+
 # Logs
 logs/
 *.log
