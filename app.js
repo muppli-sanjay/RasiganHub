@@ -1,73 +1,142 @@
 require('dotenv').config();
+
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const fileUpload = require('express-fileupload');
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 const cookieParser = require('cookie-parser');
 const flash = require('connect-flash');
 const mongoose = require('mongoose');
 const methodOverride = require('method-override');
 const { posterSrc } = require('./server/utils/storage');
 
-// Set strict query option for mongoose
+// Mongoose configuration
 mongoose.set('strictQuery', true);
 
-// MongoDB Connection (set MONGO_URI in production, e.g. a MongoDB Atlas connection string)
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/movieBlog';
-mongoose.connect(MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-  .then(() => console.log('MongoDB Connected'))
-  .catch(err => console.error('MongoDB Connection Error:', err));
-
-// Create an Express application
+// Environment configuration
 const app = express();
-const port = process.env.PORT || 5000; // hosts like Render provide PORT
-const secret = process.env.SESSION_SECRET || 'MovieBlogSecretSession';
+const port = process.env.PORT || 5000;
+const isProduction = process.env.NODE_ENV === 'production';
 
-// Health check for the loading page (kept above the session middleware)
+const MONGO_URI = process.env.MONGO_URI ||
+  'mongodb://localhost:27017/movieBlog';
+
+const SESSION_SECRET = process.env.SESSION_SECRET ||
+  (isProduction ? null : 'MovieBlogDevelopmentSecret');
+
+if (!SESSION_SECRET) {
+  console.error('SESSION_SECRET is required in production.');
+  process.exit(1);
+}
+
+// Trust Render's reverse proxy
+if (isProduction) {
+  app.set('trust proxy', 1);
+}
+
+// MongoDB connection
+const clientPromise = mongoose.connect(MONGO_URI)
+  .then(() => {
+    console.log('MongoDB Connected');
+    return mongoose.connection.getClient();
+  });
+
+// Health check 
 app.get('/health', (req, res) => {
-  res.set('Access-Control-Allow-Origin', '*'); // lets the static site read the reply
+  res.set('Access-Control-Allow-Origin', '*');
   res.set('Cache-Control', 'no-store');
-  const ok = mongoose.connection.readyState === 1; // 1 = database connected
-  res.status(ok ? 200 : 503).json({ ok });
+
+  const connected = mongoose.connection.readyState === 1;
+
+  res.status(connected ? 200 : 503).json({
+    ok: connected,
+    status: connected ? 'OK' : 'Database disconnected'
+  });
 });
 
 // Middleware setup
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json()); // Added to support JSON requests (e.g., PUT from script.js)
+app.use(express.json());
 app.use(express.static('public'));
 app.use(expressLayouts);
-app.use(cookieParser(secret));
+
+app.use(cookieParser(SESSION_SECRET));
+
+// MongoDB-backed session storage
 app.use(session({
-  secret,
-  saveUninitialized: true,
-  resave: true
+  name: 'rasiganhub.sid',
+  secret: SESSION_SECRET,
+  saveUninitialized: false,
+  resave: false,
+
+  store: MongoStore.create({
+    clientPromise,
+    ttl: 24 * 60 * 60,
+    autoRemove: 'native'
+  }),
+
+  cookie: {
+    maxAge: 24 * 60 * 60 * 1000,
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: 'lax'
+  }
 }));
+
 app.use(flash());
+
+// File upload configuration
 app.use(fileUpload({
-  limits: { fileSize: 5 * 1024 * 1024 }, // posters up to 5 MB
+  useTempFiles: true,
+  tempFileDir: '/tmp/',
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  },
   abortOnLimit: true,
   responseOnLimit: 'The poster image is too large (maximum 5 MB).'
 }));
+
 app.use(methodOverride('_method'));
 
-// Set view engine and layout
+// View engine and layout
 app.set('layout', './layouts/main');
 app.set('view engine', 'ejs');
 
-// Available in every view: <%= posterSrc(movie.image) %>
+// Available in every EJS view
 app.locals.posterSrc = posterSrc;
 
-// Define routes
+// Application routes
 const movieRoutes = require('./server/routes/movieRoutes.js');
 const updateMovieRoutes = require('./server/routes/updateMovieRoutes.js');
+
 app.use('/', movieRoutes);
 app.use('/', updateMovieRoutes);
 
-// Start the server
-app.listen(port, () => {
-  console.log(`Listening to port ${port}`);
-  console.log(`Access your app at: http://localhost:${port}`);
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Unhandled Server Error:', err);
+
+  if (res.headersSent) {
+    return next(err);
+  }
+
+  res.status(500).send('Something went wrong on the server.');
 });
+
+// Start server after MongoDB connects
+async function startServer() {
+  try {
+    await clientPromise;
+
+    app.listen(port, '0.0.0.0', () => {
+      console.log(`Listening on port ${port}`);
+      console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+    });
+  } catch (err) {
+    console.error('Application Startup Error:', err);
+    process.exit(1);
+  }
+}
+
+startServer();
