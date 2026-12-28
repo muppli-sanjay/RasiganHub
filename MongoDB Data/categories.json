@@ -1,43 +1,118 @@
 [{
   "_id": {
-    "$oid": "614dd75a9693912a00f0514d"
-  },
-  "name": "Drama",
-  "image": "drama-movies.jpg",
-  "__v": 0
-},{
-  "_id": {
     "$oid": "614dd75a9693912a00f0514e"
   },
   "name": "Action",
   "image": "action-movies.jpg",
   "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd75a9693912a00f0514c"
-  },
-  "name": "Sci-Fi",
-  "image": "scifi-movies.jpeg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd75a9693912a00f0514f"
-  },
-  "name": "Comedy",
-  "image": "comedy-movies.jpeg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd75a9693912a00f05150"
-  },
-  "name": "Thriller",
-  "image": "thriller-movies.jpeg",
-  "__v": 0
-},{
+},
+{
   "_id": {
     "$oid": "614dd75a9693912a00f05151"
   },
   "name": "Romance",
   "image": "romance-movies.jpeg",
   "__v": 0
+},
+{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514d"
+  },
+  "name": "Drama",
+  "image": "drama-movies.jpg",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "614dd75a9693912a00f05150"
+  },
+  "name": "Thriller",
+  "image": "thriller-movies.jpeg",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514c"
+  },
+  "name": "Sci-Fi",
+  "image": "scifi-movies.jpeg",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "614dd75a9693912a00f0514f"
+  },
+  "name": "Comedy",
+  "image": "comedy-movies.jpeg",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6caba9"
+  },
+  "name": "Adventure",
+  "image": "adventure-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabaa"
+  },
+  "name": "Animation",
+  "image": "animation-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabab"
+  },
+  "name": "Crime",
+  "image": "crime-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabae"
+  },
+  "name": "Historical",
+  "image": "historical-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabad"
+  },
+  "name": "Fantasy",
+  "image": "fantasy-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabaf"
+  },
+  "name": "Horror",
+  "image": "horror-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabb0"
+  },
+  "name": "Musical",
+  "image": "musical-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabb2"
+  },
+  "name": "Western",
+  "image": "western-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabb1"
+  },
+  "name": "Mystery",
+  "image": "mystery-movies.jpg"
+},
+{
+  "_id": {
+    "$oid": "6b2e4b4427c4f59c5b6cabac"
+  },
+  "name": "Documentary",
+  "image": "documentary-movies.jpg"
 }]

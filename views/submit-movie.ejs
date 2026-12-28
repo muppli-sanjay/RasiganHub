@@ -45,13 +45,10 @@
         <div class="col-12">
           <label for="category">Select Category</label>
           <select class="form-select form-control" name="category" aria-label="Category" required>
-            <option selected>Select Category</option>
-            <option value="Drama">Drama</option>
-            <option value="Action">Action</option>
-            <option value="Sci-Fi">Sci-Fi</option>
-            <option value="Comedy">Comedy</option>
-            <option value="Thriller">Thriller</option>
-            <option value="Romance">Romance</option>
+            <% const categories = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Fantasy', 'Historical', 'Horror', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'Western'];
+            categories.forEach(category => { %>
+              <option value="<%= category %>"><%= category %></option>
+            <% }); %>
           </select>
         </div>
         <div class="col-12">

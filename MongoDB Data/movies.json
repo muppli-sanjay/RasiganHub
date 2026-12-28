@@ -1,270 +1,433 @@
 [{
   "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a1"
+    "$oid": "6b13ce7f612bda44aa4b12b8"
   },
-  "name": "The Shawshank Redemption",
-  "description": "Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.\nDirector: Frank Darabont\nWriters: Stephen King (short story), Frank Darabont (screenplay)\nRuntime: 2h 22min\nSource: https://www.imdb.com/title/tt0111161/",
-  "email": "hello@email.com",
+  "name": "Kung Fu Hustle ",
+  "description": "A wannabe gangster gets caught in a battle between kung fu masters.",
+  "email": "mupplisanjay03@gmail.com",
   "cast": [
-    "Tim Robbins",
-    "Morgan Freeman",
-    "Bob Gunton",
-    "William Sadler"
+    " Stephen Chow",
+    "Yuen Wah"
   ],
-  "category": "Drama",
-  "image": "shawshank-redemption.jpg",
+  "category": "Comedy",
+  "image": "/media/uploads/1796460159530MV5BNGU2OWVlM2ItZGZlOC00Yzk2LWE1NzEtMDYwMzE4YTE5MzQ2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+  "hitCount": 1,
   "__v": 0
-},{
+},
+{
   "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a7"
+    "$oid": "6b13cb55bd20ee0675ddbb97"
   },
-  "name": "The Dark Knight",
-  "description": "When the menace known as the Joker emerges from his mysterious past, he wreaks havoc and chaos on the people of Gotham.\nDirector: Christopher Nolan\nWriters: Jonathan Nolan, Christopher Nolan\nRuntime: 2h 32min\nSource: https://www.imdb.com/title/tt0468569/",
-  "email": "hello@email.com",
+  "name": "Desperado",
+  "description": "A guitar‑playing vigilante seeks revenge in a violent border town.",
+  "email": "mupplisanjay03@gmail.com",
   "cast": [
-    "Christian Bale",
-    "Heath Ledger",
-    "Aaron Eckhart",
-    "Michael Caine"
+    "Antonio Banderas",
+    "Salma Hayek"
   ],
   "category": "Action",
-  "image": "dark-knight.jpg",
+  "image": "/media/uploads/1796459349258OIP (2).webp",
+  "hitCount": 0,
   "__v": 0
-},{
+},
+{
   "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a8"
+    "$oid": "6b13cc50bd20ee0675ddbb9d"
   },
-  "name": "Inception",
-  "description": "A thief who steals corporate secrets through the use of dream-sharing technology is given the task of planting an idea into the mind of a CEO.\nDirector: Christopher Nolan\nWriter: Christopher Nolan\nRuntime: 2h 28min\nSource: https://www.imdb.com/title/tt1375666/",
-  "email": "hello@email.com",
+  "name": "The Rocky Horror Picture Show",
+  "description": " A couple stumbles into a bizarre castle full of eccentric characters.",
+  "email": "mupplisanjay03@gmail.com",
   "cast": [
-    "Leonardo DiCaprio",
-    "Joseph Gordon-Levitt",
-    "Ellen Page",
-    "Tom Hardy"
+    "Tim Curry",
+    "Susan Sarandon"
   ],
-  "category": "Sci-Fi",
-  "image": "inception.jpg",
+  "category": "Comedy",
+  "image": "/media/uploads/1796459600444R.jpg",
+  "hitCount": 0,
   "__v": 0
-},{
+},
+{
   "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18aa"
-  },
-  "name": "The Matrix",
-  "description": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.\nDirectors: Lana Wachowski, Lilly Wachowski\nWriters: Lana Wachowski, Lilly Wachowski\nRuntime: 2h 16min\nSource: https://www.imdb.com/title/tt0133093/",
-  "email": "hello@email.com",
-  "cast": [
-    "Keanu Reeves",
-    "Laurence Fishburne",
-    "Carrie-Anne Moss",
-    "Hugo Weaving"
-  ],
-  "category": "Sci-Fi",
-  "image": "matrix.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc189e"
-  },
-  "name": "Forrest Gump",
-  "description": "The presidencies of Kennedy and Johnson, the Vietnam War, and other events unfold through the perspective of an Alabama man with an IQ of 75.\nDirector: Robert Zemeckis\nWriter: Winston Groom (novel), Eric Roth (screenplay)\nRuntime: 2h 22min\nSource: https://www.imdb.com/title/tt0109830/",
-  "email": "hello@email.com",
-  "cast": [
-    "Tom Hanks",
-    "Robin Wright",
-    "Gary Sinise",
-    "Sally Field"
-  ],
-  "category": "Drama",
-  "image": "forrest-gump.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a0"
-  },
-  "name": "The Godfather",
-  "description": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.\nDirector: Francis Ford Coppola\nWriters: Mario Puzo (novel), Francis Ford Coppola (screenplay)\nRuntime: 2h 55min\nSource: https://www.imdb.com/title/tt0068646/",
-  "email": "hello@email.com",
-  "cast": [
-    "Marlon Brando",
-    "Al Pacino",
-    "James Caan",
-    "Diane Keaton"
-  ],
-  "category": "Crime",
-  "image": "godfather.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a4"
-  },
-  "name": "Pulp Fiction",
-  "description": "The lives of two mob hitmen, a boxer, a gangster's wife, and a pair of diner bandits intertwine in four tales of violence and redemption.\nDirector: Quentin Tarantino\nWriters: Quentin Tarantino, Roger Avary\nRuntime: 2h 34min\nSource: https://www.imdb.com/title/tt0110912/",
-  "email": "hello@email.com",
-  "cast": [
-    "John Travolta",
-    "Samuel L. Jackson",
-    "Uma Thurman",
-    "Bruce Willis"
-  ],
-  "category": "Crime",
-  "image": "pulp-fiction.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a9"
-  },
-  "name": "Fight Club",
-  "description": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into something much more.\nDirector: David Fincher\nWriter: Chuck Palahniuk (novel), Jim Uhls (screenplay)\nRuntime: 2h 19min\nSource: https://www.imdb.com/title/tt0137523/",
-  "email": "hello@email.com",
-  "cast": [
-    "Brad Pitt",
-    "Edward Norton",
-    "Helena Bonham Carter",
-    "Meat Loaf"
-  ],
-  "category": "Drama",
-  "image": "fight-club.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18ab"
-  },
-  "name": "The Empire Strikes Back",
-  "description": "After the Rebels are overpowered by the Empire, Luke Skywalker begins Jedi training with Yoda, while his friends are pursued by Darth Vader.\nDirector: Irvin Kershner\nWriters: Leigh Brackett, Lawrence Kasdan\nRuntime: 2h 4min\nSource: https://www.imdb.com/title/tt0080684/",
-  "email": "hello@email.com",
-  "cast": [
-    "Mark Hamill",
-    "Harrison Ford",
-    "Carrie Fisher",
-    "Billy Dee Williams"
-  ],
-  "category": "Sci-Fi",
-  "image": "empire-strikes-back.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18ad"
-  },
-  "name": "Good Will Hunting",
-  "description": "Will Hunting, a janitor at MIT, has a gift for mathematics, but needs help from a psychologist to find direction in his life.\nDirector: Gus Van Sant\nWriters: Matt Damon, Ben Affleck\nRuntime: 2h 6min\nSource: https://www.imdb.com/title/tt0119217/",
-  "email": "hello@email.com",
-  "cast": [
-    "Matt Damon",
-    "Robin Williams",
-    "Ben Affleck",
-    "Minnie Driver"
-  ],
-  "category": "Drama",
-  "image": "good-will-hunting.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc189f"
-  },
-  "name": "The Silence of the Lambs",
-  "description": "A young FBI cadet must receive the help of an incarcerated and manipulative cannibal killer to catch another serial killer.\nDirector: Jonathan Demme\nWriter: Thomas Harris (novel), Ted Tally (screenplay)\nRuntime: 1h 58min\nSource: https://www.imdb.com/title/tt0102926/",
-  "email": "hello@email.com",
-  "cast": [
-    "Jodie Foster",
-    "Anthony Hopkins",
-    "Scott Glenn",
-    "Ted Levine"
-  ],
-  "category": "Thriller",
-  "image": "silence-of-the-lambs.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a5"
-  },
-  "name": "Jurassic Park",
-  "description": "A pragmatic paleontologist touring an almost complete theme park is tasked with protecting a couple of kids after a power failure causes the park's cloned dinosaurs to run loose.\nDirector: Steven Spielberg\nWriters: Michael Crichton (novel), David Koepp (screenplay)\nRuntime: 2h 7min\nSource: https://www.imdb.com/title/tt0107290/",
-  "email": "hello@email.com",
-  "cast": [
-    "Sam Neill",
-    "Laura Dern",
-    "Jeff Goldblum",
-    "Richard Attenborough"
-  ],
-  "category": "Sci-Fi",
-  "image": "jurassic-park.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a2"
-  },
-  "name": "Titanic",
-  "description": "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.\nDirector: James Cameron\nWriter: James Cameron\nRuntime: 3h 14min\nSource: https://www.imdb.com/title/tt0120338/",
-  "email": "hello@email.com",
-  "cast": [
-    "Leonardo DiCaprio",
-    "Kate Winslet",
-    "Billy Zane",
-    "Kathy Bates"
-  ],
-  "category": "Romance",
-  "image": "titanic.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a3"
-  },
-  "name": "The Lion King",
-  "description": "Lion prince Simba and his father are targeted by his bitter uncle, who wants to ascend the throne himself.\nDirectors: Roger Allers, Rob Minkoff\nWriters: Irene Mecchi, Jonathan Roberts\nRuntime: 1h 28min\nSource: https://www.imdb.com/title/tt0110357/",
-  "email": "hello@email.com",
-  "cast": [
-    "Matthew Broderick",
-    "Jeremy Irons",
-    "James Earl Jones",
-    "Moira Kelly"
-  ],
-  "category": "Animation",
-  "image": "lion-king.jpg",
-  "__v": 0
-},{
-  "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18a6"
+    "$oid": "6b13cce0bd20ee0675ddbba1"
   },
   "name": "Back to the Future",
-  "description": "Marty McFly, a 17-year-old high school student, is accidentally sent thirty years into the past in a time-traveling DeLorean invented by his friend, Dr. Emmett Brown.\nDirector: Robert Zemeckis\nWriters: Robert Zemeckis, Bob Gale\nRuntime: 1h 56min\nSource: https://www.imdb.com/title/tt0088763/",
-  "email": "hello@email.com",
+  "description": "A teen travels through time and disrupts his parents’ past.",
+  "email": "mupplisanjay03@gmail.com",
   "cast": [
-    "Michael J. Fox",
-    "Christopher Lloyd",
-    "Lea Thompson",
-    "Crispin Glover"
+    "Michael J. Fox"
   ],
   "category": "Sci-Fi",
-  "image": "back-to-the-future.jpg",
+  "image": "/media/uploads/1796459744504OIP.jpg",
+  "hitCount": 0,
   "__v": 0
-},{
+},
+{
   "_id": {
-    "$oid": "614dd8d3c59f69c8ebcc18ac"
+    "$oid": "6b13cba8bd20ee0675ddbb99"
   },
-  "name": "The Avengers",
-  "description": "Earth's mightiest heroes must come together and learn to fight as a team to stop Loki and his alien army from enslaving humanity.\nDirector: Joss Whedon\nWriter: Joss Whedon\nRuntime: 2h 23min\nSource: https://www.imdb.com/title/tt0848228/",
-  "email": "hello@email.com",
+  "name": "The Princess Bride",
+  "description": "A farmhand sets out to rescue his true love in a fantasy adventure.",
+  "email": "mupplisanjay03@gmail.com",
   "cast": [
-    "Robert Downey Jr.",
-    "Chris Evans",
-    "Scarlett Johansson",
-    "Chris Hemsworth"
+    "Cary Elwes",
+    "Robin Wright"
+  ],
+  "category": "Romance",
+  "image": "/media/uploads/1796459432921OIP (3).webp",
+  "hitCount": 0,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13c85abd20ee0675ddbb77"
+  },
+  "name": "The Shawshank Redemption",
+  "description": "A banker is wrongfully imprisoned and forms a life‑changing friendship while seeking freedom.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Tim Robbins",
+    "Morgan Freeman"
+  ],
+  "category": "Drama",
+  "image": "/media/uploads/17964585865929cqNxx0GxF0bflZmeSMuL5tnGzr.webp",
+  "hitCount": 1,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13cc9cbd20ee0675ddbb9f"
+  },
+  "name": "Brazil ",
+  "description": "A bureaucrat rebels against a dystopian system while chasing love.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Jonathan Pryce",
+    "Robert De Niro"
+  ],
+  "category": "Sci-Fi",
+  "image": "/media/uploads/1796459676600download.webp",
+  "hitCount": 0,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13cbf9bd20ee0675ddbb9b"
+  },
+  "name": "Your Name",
+  "description": "Two teens mysteriously swap bodies and form a deep connection.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Ryunosuke Kamiki",
+    "Mone Kamishiraishi"
+  ],
+  "category": "Romance",
+  "image": "/media/uploads/1796459513159OIP (4).webp",
+  "hitCount": 0,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13cadbbd20ee0675ddbb90"
+  },
+  "name": "Inception ",
+  "description": "A thief enters dreams to plant an idea in a CEO’s mind.\r\n",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon‑Levitt"
+  ],
+  "category": "Sci-Fi",
+  "image": "/media/uploads/1796459227771OIP (1).webp",
+  "hitCount": 0,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13c8d7bd20ee0675ddbb7e"
+  },
+  "name": "The Godfather",
+  "description": "The aging patriarch of a mafia family transfers control to his reluctant son.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Marlon Brando",
+    "Al Pacino"
+  ],
+  "category": "Drama",
+  "image": "/media/uploads/1796458711344IMG_4675-scaled.jpeg",
+  "hitCount": 1,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13c9c6bd20ee0675ddbb8c"
+  },
+  "name": "The Godfather Part II",
+  "description": "Parallel stories follow Michael Corleone’s rise and Vito Corleone’s early life.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Al Pacino",
+    "Robert De Niro"
+  ],
+  "category": "Drama",
+  "image": "/media/uploads/1796458950493OIF.webp",
+  "hitCount": 5,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b166b4e0cbdda833c14f552"
+  },
+  "name": "La La Land ",
+  "description": "A pianist and an actress pursue their dreams in Los Angeles while struggling to balance love and ambition.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    "Ryan Gosling",
+    "Emma Stone",
+    "Rosemarie DeWitt"
+  ],
+  "category": "Drama",
+  "image": "/media/uploads/1796631374300-MV5BNmJhMGUwODgtOTVmOC00MDUxLWEwYzAtMTgxNGQ2YmRlOGQ0XkEyXkFqcGc-._V1_.jpg",
+  "hitCount": 10,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b13ca2abd20ee0675ddbb8e"
+  },
+  "name": "The Lord of the Rings: The Return of the King",
+  "description": "The final battle for Middle‑earth unfolds as Frodo nears Mount Doom.",
+  "email": "mupplisanjay03@gmail.com",
+  "cast": [
+    " Elijah Wood",
+    "Ian McKellen"
   ],
   "category": "Action",
-  "image": "avengers.jpg",
+  "image": "/media/uploads/1796459050825OIF (1).webp",
+  "hitCount": 0,
   "__v": 0
-},{
+},
+{
   "_id": {
-    "$oid": "614df88c3a1dc54758844690"
+    "$oid": "6b13c94dbd20ee0675ddbb85"
   },
-  "name": "New Sci-Fi Adventure",
-  "description": "A futuristic tale of exploration and survival in outer space.\nDirector: Unknown\nWriter: Unknown\nRuntime: 2h 10min",
-  "email": "hello@email.com",
+  "name": "The Dark Knight",
+  "description": "Batman faces the Joker, a criminal mastermind who pushes Gotham into chaos.",
+  "email": "mupplisanjay03@gmail.com",
   "cast": [
-    "Unknown Actor"
+    "Christian Bale",
+    "Heath Ledger"
   ],
-  "category": "Sci-Fi",
-  "image": "new-sci-fi-adventure.jpg",
+  "category": "Thriller",
+  "image": "/media/uploads/1796458829821OIP.webp",
+  "hitCount": 0,
   "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d1"
+  },
+  "name": "The Adventures of Tintin",
+  "category": "Adventure",
+  "image": "/media/uploads/adventures-of-tintin.jpg",
+  "description": "A young reporter and his friends embark on an adventure to uncover a hidden treasure.",
+  "cast": [
+    "Jamie Bell",
+    "Andy Serkis"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d5"
+  },
+  "name": "Schindler's List",
+  "category": "Historical",
+  "image": "/media/uploads/schindlers-list.jpg",
+  "description": "A businessman attempts to save Jewish lives during the Holocaust.",
+  "cast": [
+    "Liam Neeson",
+    "Ben Kingsley"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d3"
+  },
+  "name": "Free Solo",
+  "category": "Documentary",
+  "image": "/media/uploads/free-solo.jpg",
+  "description": "A documentary following climber Alex Honnold as he attempts a challenging solo climb.",
+  "cast": [
+    "Alex Honnold",
+    "Tommy Caldwell"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d2"
+  },
+  "name": "Life of Pi",
+  "category": "Adventure",
+  "image": "/media/uploads/life-of-pi.jpg",
+  "description": "A young man survives a shipwreck and finds himself stranded on a lifeboat with a Bengal tiger.",
+  "cast": [
+    "Suraj Sharma",
+    "Irrfan Khan"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 1
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d6"
+  },
+  "name": "The King's Speech",
+  "category": "Historical",
+  "image": "/media/uploads/the-kings-speech.jpg",
+  "description": "King George VI works with a speech therapist to overcome his stammer.",
+  "cast": [
+    "Colin Firth",
+    "Geoffrey Rush"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d4"
+  },
+  "name": "My Octopus Teacher",
+  "category": "Documentary",
+  "image": "/media/uploads/my-octopus-teacher.jpg",
+  "description": "A filmmaker develops an unusual friendship with an octopus in a South African kelp forest.",
+  "cast": [
+    "Craig Foster"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d7"
+  },
+  "name": "The Conjuring",
+  "category": "Horror",
+  "image": "/media/uploads/the-conjuring.jpg",
+  "description": "Paranormal investigators help a family experiencing disturbing supernatural events.",
+  "cast": [
+    "Vera Farmiga",
+    "Patrick Wilson"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d9"
+  },
+  "name": "Knives Out",
+  "category": "Mystery",
+  "image": "/media/uploads/knives-out.jpg",
+  "description": "A detective investigates the mysterious death of a wealthy crime novelist.",
+  "cast": [
+    "Daniel Craig",
+    "Ana de Armas"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409d8"
+  },
+  "name": "A Nightmare on Elm Street",
+  "category": "Horror",
+  "image": "/media/uploads/nightmare-on-elm-street.jpg",
+  "description": "A group of teenagers are haunted by a mysterious killer in their dreams.",
+  "cast": [
+    "Heather Langenkamp",
+    "Robert Englund"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 1
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409da"
+  },
+  "name": "Sherlock Holmes",
+  "category": "Mystery",
+  "image": "/media/uploads/sherlock-holmes.jpg",
+  "description": "Sherlock Holmes and Dr. Watson investigate a mysterious criminal conspiracy.",
+  "cast": [
+    "Robert Downey Jr.",
+    "Jude Law"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409db"
+  },
+  "name": "The Notebook",
+  "category": "Romance",
+  "image": "/media/uploads/the-notebook.jpg",
+  "description": "A lifelong love story unfolds between two people from different social backgrounds.",
+  "cast": [
+    "Ryan Gosling",
+    "Rachel McAdams"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409dc"
+  },
+  "name": "Pride and Prejudice",
+  "category": "Romance",
+  "image": "/media/uploads/pride-and-prejudice.jpg",
+  "description": "Elizabeth Bennet navigates love, family expectations and social class.",
+  "cast": [
+    "Keira Knightley",
+    "Matthew Macfadyen"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 0
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409dd"
+  },
+  "name": "Django Unchained",
+  "category": "Western",
+  "image": "/media/uploads/django-unchained.jpg",
+  "description": "A freed slave teams up with a bounty hunter to rescue his wife.",
+  "cast": [
+    "Jamie Foxx",
+    "Christoph Waltz"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 3
+},
+{
+  "_id": {
+    "$oid": "6b2e577b8af625f6953409de"
+  },
+  "name": "The Good, the Bad and the Ugly",
+  "category": "Western",
+  "image": "/media/uploads/good-bad-ugly.jpg",
+  "description": "Three gunslingers compete to find a hidden fortune during the American Civil War.",
+  "cast": [
+    "Clint Eastwood",
+    "Eli Wallach"
+  ],
+  "email": "mupplisanjay03@gmail.com",
+  "hitCount": 3
 }]

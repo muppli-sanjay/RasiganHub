@@ -37,7 +37,7 @@ if (!SESSION_SECRET) {
   process.exit(1);
 }
 
-// Trust Render's reverse proxy
+// Trust the hosting platform's reverse proxy
 if (isProduction) {
   app.set('trust proxy', 1);
 }
@@ -170,6 +170,6 @@ clientPromise.catch(err => {
   console.error(err);
   console.error('================================');
 
-  // Exit so Render can restart the failed application
+  // Exit so the host can restart the failed application
   process.exit(1);
 });

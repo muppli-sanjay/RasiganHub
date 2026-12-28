@@ -1,15 +1,16 @@
 // Where movie posters live.
 //  - A private Backblaze B2 bucket when the B2_* variables are set (use this in production:
-//    the disk of hosts like Render is wiped on every restart/redeploy).
+//    the disk of hosts like Railway is wiped on every restart/redeploy).
 //  - The local public/uploads folder otherwise (fine for local development).
 //
 // What the database stores in Movie.image:
 //  - local file:  "1743171729369-inception.jpg"          (the file name, as before)
 //  - B2 file:     "/media/uploads/1743171729369-inception.jpg"
-// The bucket is private. Pages point at "/media/..." on this server, and the route in
-// movieController.media redirects to a temporary signed B2 URL, so the keys never leave the server.
+// The bucket is private. posterSrc gives pages a temporary signed B2 URL, so the secret key never
+// leaves the server. The "/media/..." route still redirects for links saved earlier.
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const FOLDER = 'uploads';
 const MEDIA_PREFIX = '/media/';
@@ -71,7 +72,7 @@ const saveUpload = async (file) => {
   const key = `${FOLDER}/${name}`;
   await send('PutObjectCommand', {
     Key: key,
-    Body: file.data,
+    Body: file.tempFilePath ? await fs.promises.readFile(file.tempFilePath) : file.data,
     ContentType: file.mimetype,
     CacheControl: 'public, max-age=31536000, immutable',
   });
@@ -133,10 +134,36 @@ const signedUrlForKey = async (key) => {
   return url;
 };
 
+// Same kind of signed URL as above, built synchronously (AWS Signature V4) so that views can use it.
+const encode = (text) => encodeURIComponent(text).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+const hmac = (secret, text) => crypto.createHmac('sha256', secret).update(text).digest();
+
+const presign = (key) => {
+  const date = new Date(Math.floor(Date.now() / DAY) * DAY).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const day = date.slice(0, 8);
+  const scope = `${day}/${region}/s3/aws4_request`;
+  const host = `${B2_BUCKET}.${new URL(endpoint).host}`;
+  const objectPath = `/${key.split('/').map(encode).join('/')}`;
+  const query = [
+    ['X-Amz-Algorithm', 'AWS4-HMAC-SHA256'],
+    ['X-Amz-Credential', `${B2_KEY_ID}/${scope}`],
+    ['X-Amz-Date', date],
+    ['X-Amz-Expires', String((3 * DAY) / 1000)],
+    ['X-Amz-SignedHeaders', 'host'],
+  ].map(([name, value]) => `${name}=${encode(value)}`).join('&');
+  const request = ['GET', objectPath, query, `host:${host}\n`, 'host', 'UNSIGNED-PAYLOAD'].join('\n');
+  const toSign = ['AWS4-HMAC-SHA256', date, scope, crypto.createHash('sha256').update(request).digest('hex')].join('\n');
+  const signingKey = [day, region, 's3', 'aws4_request'].reduce(hmac, `AWS4${B2_APPLICATION_KEY}`);
+  return `https://${host}${objectPath}?${query}&X-Amz-Signature=${hmac(signingKey, toSign).toString('hex')}`;
+};
+
 // Used by the views: the address a browser should load a poster from.
 const posterSrc = (image) => {
   if (!image) return '';
-  if (image.startsWith(MEDIA_PREFIX)) return encodeURI(image);
+  if (image.startsWith(MEDIA_PREFIX)) {
+    const key = keyFor(image);
+    return key ? presign(key) : '';
+  }
   return `/${FOLDER}/${encodeURIComponent(image)}`;
 };
 
