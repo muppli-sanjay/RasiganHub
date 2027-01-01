@@ -14,9 +14,7 @@
 
 ## Live Demo
 
-**[Open RasiganHub](https://rasiganhub.onrender.com)**
-
-> **Note:** the backend runs on Render's free tier, which sleeps after a period of inactivity. The first request after that can take **30–50 seconds** while the server wakes up. After that, the app responds normally.
+**[Open RasiganHub](https://rasiganhub-app.up.railway.app)**
 
 RasiganHub (the Movie Blog) is a full-stack movie blog built for film lovers. Browse movies by category, search by title, discover a random movie, submit movies with poster images, and update or delete entries. Each movie page includes a live hit counter. The responsive layout works on both phones and desktops.
 
@@ -70,6 +68,20 @@ RasiganHub (the Movie Blog) is a full-stack movie blog built for film lovers. Br
 </table>
 
 
+## Architecture
+
+### Application architecture
+
+![Request flow inside the Express application](docs/architecture/application-architecture.png)
+
+A request passes through the middleware and Express routes to the movie controller. Movie page views also go through the view counter. The controller reads and writes MongoDB through Mongoose models and renders the EJS views.
+
+### Deployment architecture
+
+![RasiganHub on Railway with MongoDB Atlas and Backblaze B2](docs/architecture/deployment-architecture.png)
+
+The app runs on Railway, data lives in MongoDB Atlas, and posters are stored in a private Backblaze B2 bucket. Pages link to posters with temporary signed URLs, so browsers download them directly from B2.
+
 ## Features
 
 - **Browse by category:** Action, Comedy, Drama, Romance, Sci-Fi and Thriller, each with its own page
@@ -100,12 +112,13 @@ RasiganHub (the Movie Blog) is a full-stack movie blog built for film lovers. Br
 Movie-Blog/
 ├── app.js                   Express app: middleware, MongoDB connection, routes
 ├── package.json
+├── railway.json             Railway start command, health check and restart policy
 ├── .env.example             environment variables to copy into .env
 ├── MongoDB Data/            sample categories.json and movies.json to import
 ├── server/
 │   ├── controllers/         movieController.js (pages, search, CRUD, about, contact)
 │   ├── middleware/          increasehits.js (hit counter)
-│   ├── models/              Movie.js, Category.js, database.js
+│   ├── models/              Movie.js, Category.js
 │   ├── seed.js              loads the sample data (npm run seed)
 │   ├── routes/              movieRoutes.js, updateMovieRoutes.js
 │   └── utils/               fileSizeFormatter.js, storage.js (local or Backblaze B2 posters)
@@ -119,12 +132,14 @@ Movie-Blog/
 │   ├── js/script.js         client-side behaviour
 │   ├── img/                 logo, favicon, category images
 │   └── uploads/             uploaded movie posters
-└── docs/screenshots/        images used in this README
+└── docs/
+    ├── architecture/        architecture diagrams
+    └── screenshots/         images used in this README
 ```
 
 ## Getting started
 
-**Prerequisites:** [Node.js](https://nodejs.org) 18 or newer and [MongoDB](https://www.mongodb.com/try/download/community) running locally on the default port (`27017`). Install the [MongoDB Database Tools](https://www.mongodb.com/try/download/database-tools) only if you plan to use `mongoimport`.
+**Prerequisites:** [Node.js](https://nodejs.org) 20 or newer and [MongoDB](https://www.mongodb.com/try/download/community) running locally on the default port (`27017`). Install the [MongoDB Database Tools](https://www.mongodb.com/try/download/database-tools) only if you plan to use `mongoimport`.
 
 **1. Clone the repository**
 
@@ -165,7 +180,8 @@ Copy `.env.example` to `.env` (on Windows: `copy .env.example .env`). Every vari
 | --- | --- | --- |
 | `MONGO_URI` | MongoDB connection string | `mongodb://localhost:27017/movieBlog` |
 | `SESSION_SECRET` | secret used to sign session cookies | a built-in value (change it in production) |
-| `PORT` | port to listen on (hosts such as Render set it for you) | `5000` |
+| `PORT` | port to listen on (Railway sets it for you) | `5000` |
+| `NODE_ENV` | set to `production` on the live server for secure session cookies | not set |
 | `B2_KEY_ID`, `B2_APPLICATION_KEY`, `B2_BUCKET`, `B2_ENDPOINT` | Backblaze B2 storage for posters. Leave blank to store posters in `public/uploads` | blank |
 
 ## Deployment
@@ -174,11 +190,16 @@ RasiganHub is a single Express app that renders its pages on the server, so the 
 
 | Part | Service |
 | --- | --- |
-| App (server and pages) | [Render](https://render.com) web service |
+| App (server and pages) | [Railway](https://railway.com) service |
 | Database | [MongoDB Atlas](https://www.mongodb.com/atlas) free cluster |
 | Poster images | [Backblaze B2](https://www.backblaze.com/cloud-storage) private bucket |
 
-> Render's free tier sleeps after a period of inactivity, so the first request afterwards can take **30-50 seconds**.
+### Deploy on Railway
+
+1. Create a Railway project from the GitHub repository. `railway.json` supplies the start command and the `/health` check.
+2. Add these service variables: `NODE_ENV=production`, `MONGO_URI`, `SESSION_SECRET`, `B2_KEY_ID`, `B2_APPLICATION_KEY`, `B2_BUCKET` and `B2_ENDPOINT`.
+3. In MongoDB Atlas, allow connections from Railway under Network Access.
+4. Generate a public domain in the service's networking settings.
 
 ## Routes
 
@@ -193,7 +214,7 @@ RasiganHub is a single Express app that renders its pages on the server, so the 
 | PUT | `/movies/update/:id` | Update a movie |
 | DELETE | `/movie/:id` | Delete a movie |
 | GET | `/api/movie/:id/hitcount` | Current hit count as JSON |
-| GET | `/media/*` | Poster from the private B2 bucket (redirects to a signed URL) |
+| GET | `/media/*` | Poster from the private B2 bucket (redirects to a signed URL, kept for older links) |
 | GET | `/about`, `/contact` | About and Contact pages |
 
 ## License
